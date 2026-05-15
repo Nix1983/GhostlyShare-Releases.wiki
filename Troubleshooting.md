@@ -1,0 +1,136 @@
+# Troubleshooting
+
+## My App Does Not Appear
+
+Check that the app is running and listening locally.
+
+On Linux:
+
+```bash
+ss -ltnp
+```
+
+Or for a known port:
+
+```bash
+curl -i http://localhost:3000
+```
+
+Things that help GhostlyShare detect your app:
+
+- Use a port above `1024`.
+- Serve HTTP or HTTPS.
+- Add a meaningful HTML `<title>`.
+- Make sure the app is owned by your user account.
+- Wait a few seconds after starting the app.
+- Try opening the local URL in your browser first.
+
+## My Simple HTML Page Is Hidden
+
+Add a real HTML title:
+
+```html
+<!doctype html>
+<html>
+<head>
+  <title>GhostlyShare Test App</title>
+</head>
+<body>
+  <h1>Hello</h1>
+</body>
+</html>
+```
+
+An `<h1>` alone is weaker than a real `<title>`.
+
+If the owner process is unknown, GhostlyShare requires stronger evidence that the
+port is a real local app.
+
+## The Public Link Shows Offline
+
+Check:
+
+- Is the local app still running?
+- Does the local URL work in your browser?
+- Did the app restart while Go Public was running?
+- Did you try refreshing after a few seconds?
+- For custom domains, did DNS have time to propagate?
+
+For custom domains, wait longer before assuming failure. DNS and Cloudflare routing
+can take time to settle.
+
+## Go Public Takes Longer Than Expected
+
+Go Public waits for Cloudflare tunnel setup, but a URL may still need a few seconds
+before every public request works.
+
+This is usually caused by:
+
+- Cloudflare edge routing warming up.
+- DNS propagation for custom domains.
+- The local app still compiling or restarting.
+- Browser or network caching of an early failure.
+
+## `cloudflared` Is Still Running
+
+If GhostlyShare is open, this can be normal. GhostlyShare may keep tunnel processes
+warm even when forwarding for a link is disabled.
+
+If GhostlyShare was closed normally, `cloudflared` should be stopped.
+
+On Linux, check:
+
+```bash
+pgrep -a cloudflared
+```
+
+No output means no `cloudflared` process is running.
+
+If GhostlyShare was force-killed, a leftover process can remain. You can stop it
+manually:
+
+```bash
+pkill cloudflared
+```
+
+Use that only if you are not running other Cloudflare tunnels yourself.
+
+## Custom Domain Token Cannot Be Saved on Linux
+
+Check `secret-tool`:
+
+```bash
+command -v secret-tool
+```
+
+Install it:
+
+```bash
+sudo apt update
+sudo apt install libsecret-tools
+```
+
+If it is installed but saving still fails, your desktop keyring or Secret Service
+session may not be available.
+
+## The Tray Icon Does Not Behave Like Windows
+
+Linux tray behavior depends on the desktop environment. GNOME, KDE, XFCE, X11, and
+Wayland can all differ.
+
+Collect this information when reporting an issue:
+
+```bash
+echo $XDG_CURRENT_DESKTOP
+echo $XDG_SESSION_TYPE
+echo $DESKTOP_SESSION
+```
+
+## I Accidentally Started GhostlyShare Twice
+
+GhostlyShare prevents multiple instances for the same user session.
+
+On a second launch, the existing instance should open or activate. On some Linux
+desktops, especially Wayland sessions, the desktop may restrict focus stealing. In
+that case the second instance still exits, but the existing window may not always
+come to the front in the same way as Windows.
