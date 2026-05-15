@@ -9,5 +9,6 @@
 - [Custom Domains](Custom-Domains)
 - [Windows and Linux](Windows-and-Linux)
 - [Troubleshooting](Troubleshooting)
+- [Report Bugs / Request Features](Reporting-Bugs-and-Feature-Requests)
 - [Testing Checklist](Testing-Checklist)
 - [FAQ](FAQ)

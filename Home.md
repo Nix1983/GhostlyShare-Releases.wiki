@@ -18,6 +18,7 @@ different between Windows and Linux.
 - [Custom Domains](Custom-Domains)
 - [Windows and Linux](Windows-and-Linux)
 - [Troubleshooting](Troubleshooting)
+- [Reporting Bugs and Feature Requests](Reporting-Bugs-and-Feature-Requests)
 - [Testing Checklist](Testing-Checklist)
 - [FAQ](FAQ)
 
@@ -57,3 +58,13 @@ services, random background ports, and weakly identified HTTP endpoints.
 
 If your app does not appear, see [App Detection](App-Detection) and
 [Troubleshooting](Troubleshooting).
+
+## Bugs and Feature Requests
+
+Use GitHub Issues to report bugs or request user-facing improvements:
+
+- [Report a bug](https://github.com/Nix1983/GhostlyShare-Releases/issues/new?template=bug_report.yml)
+- [Request a feature](https://github.com/Nix1983/GhostlyShare-Releases/issues/new?template=feature_request.yml)
+
+Please remove Cloudflare API tokens, passwords, private URLs, and other secrets
+before posting.

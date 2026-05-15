@@ -134,3 +134,13 @@ On a second launch, the existing instance should open or activate. On some Linux
 desktops, especially Wayland sessions, the desktop may restrict focus stealing. In
 that case the second instance still exits, but the existing window may not always
 come to the front in the same way as Windows.
+
+## I Still Need Help
+
+If the problem still happens after checking this page, open a GitHub issue:
+
+- [Report a bug](https://github.com/Nix1983/GhostlyShare-Releases/issues/new?template=bug_report.yml)
+- [Request a feature](https://github.com/Nix1983/GhostlyShare-Releases/issues/new?template=feature_request.yml)
+
+Before posting, remove Cloudflare API tokens, passwords, private URLs, and other
+secrets from screenshots or logs.

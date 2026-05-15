@@ -57,3 +57,20 @@ desktop environments may work, but tray and focus behavior can differ.
 
 No. GhostlyShare is for local development sharing, demos, reviews, and temporary
 public access.
+
+## Where can I report a bug?
+
+Use the public bug report form:
+
+[Report a bug](https://github.com/Nix1983/GhostlyShare-Releases/issues/new?template=bug_report.yml)
+
+Anyone with a GitHub account can open an issue. Please remove Cloudflare API
+tokens, passwords, private URLs, and other secrets before posting.
+
+## Where can I request a feature?
+
+Use the public feature request form:
+
+[Request a feature](https://github.com/Nix1983/GhostlyShare-Releases/issues/new?template=feature_request.yml)
+
+Feature requests should describe the user problem and expected behavior.
