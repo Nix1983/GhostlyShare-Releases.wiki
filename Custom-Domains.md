@@ -3,20 +3,23 @@
 Custom Domains let you share a local app through a hostname you control, such as
 `demo.example.com`.
 
+Random public URLs work without an account, custom domain, DNS setup, or Cloudflare
+token. Custom domains are for users who want to use their own hostname.
+
 ## Requirements
 
 You need:
 
 - A Cloudflare account.
-- A zone managed by Cloudflare.
-- An API token with permissions for tunnel and DNS management.
+- Your own domain or zone managed by Cloudflare.
+- Your own API token with permissions for tunnel and DNS management.
 - A local app detected by GhostlyShare.
 - A working desktop secret store for saving the token.
 
 ## Token Storage
 
 GhostlyShare stores your Cloudflare API token in the operating system's secure user
-storage.
+storage. Do not paste the token into public issues, logs, or support requests.
 
 | Platform | Storage |
 |:--|:--|
@@ -59,6 +62,15 @@ Secure credential storage command 'secret-tool' failed.
 On normal Ubuntu GNOME sessions this usually works automatically because the desktop
 keyring is started and unlocked during login.
 
+## Removing Token or Local Data
+
+If GhostlyShare offers a token or local-data cleanup option in app settings, use that
+first. You can also remove GhostlyShare local data manually if needed, but only remove
+files that belong to GhostlyShare.
+
+Uninstalling the app package does not always remove settings, logs, cached tunnel
+files, or secure token entries from your user profile.
+
 ## What GhostlyShare Creates
 
 When setting up a custom URL, GhostlyShare can:
@@ -80,6 +92,15 @@ Custom domains involve more than starting a tunnel:
 
 If a custom URL does not answer immediately after setup, wait and refresh. This is
 especially normal right after changing DNS.
+
+## Running and Password Protection
+
+Your local app, GhostlyShare, and your computer must keep running while the custom
+link should work.
+
+Custom domains can also use optional password protection when it is enabled before
+going public. Visitors must enter the password before GhostlyShare forwards traffic
+to the local app.
 
 ## Cleanup
 

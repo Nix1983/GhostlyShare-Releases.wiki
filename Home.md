@@ -12,15 +12,27 @@ different between Windows and Linux.
 
 - [Getting Started](Getting-Started)
 - [Installation and Updates](Installation-and-Updates)
+- [Security and Privacy](Security-and-Privacy)
 - [App Detection](App-Detection)
 - [App Merging](App-Merging)
 - [Going Public](Going-Public)
+- [Password Protection](Password-Protection)
 - [Custom Domains](Custom-Domains)
+- [Cleanup and Uninstall](Cleanup-and-Uninstall)
+- [Known Limitations](Known-Limitations)
 - [Windows and Linux](Windows-and-Linux)
 - [Troubleshooting](Troubleshooting)
 - [Reporting Bugs and Feature Requests](Reporting-Bugs-and-Feature-Requests)
 - [Testing Checklist](Testing-Checklist)
 - [FAQ](FAQ)
+
+## Key Features
+
+- Auto-detect local web apps and APIs.
+- Create random public links without an account or domain.
+- Use your own custom domain with Cloudflare.
+- Add optional password protection per public link.
+- See link readiness and offline states while sharing.
 
 ## What GhostlyShare Is For
 
@@ -36,6 +48,10 @@ GhostlyShare is for local development services that already work on your machine
 
 GhostlyShare does not deploy your app. Your app keeps running locally. GhostlyShare
 starts a secure tunnel and forwards public traffic back to your local app.
+
+Random public links work without a GhostlyShare account, custom domain, or Cloudflare
+setup. Custom domains require your own Cloudflare-managed domain and Cloudflare API
+token. Optional password protection can be enabled before going public.
 
 ## What GhostlyShare Is Not
 

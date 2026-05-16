@@ -60,6 +60,9 @@ sudo apt remove ghostlyshare
 This removes the installed app. User settings, logs, cached Cloudflare binaries,
 and desktop keyring secrets may remain in your user profile.
 
+See [Cleanup and Uninstall](Cleanup-and-Uninstall) for more detail about package
+files, local app data, cached tunnel files, and stored tokens.
+
 ## Where Files Are Stored on Linux
 
 The installed app lives under:

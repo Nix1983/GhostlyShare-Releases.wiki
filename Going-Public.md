@@ -58,6 +58,8 @@ under `trycloudflare.com`.
 Random URLs are convenient for quick sharing. They are temporary and should not be
 treated as permanent app addresses.
 
+Random URLs work without a GhostlyShare account, custom domain, or Cloudflare setup.
+
 ## Custom URLs
 
 Custom mode uses your Cloudflare account to create or reuse a managed tunnel and DNS
@@ -71,6 +73,15 @@ demo.example.com
 
 Custom URLs depend on your Cloudflare token, zone permissions, DNS records, and
 Cloudflare tunnel routing.
+
+## Password Protection
+
+If password protection is enabled before going public, visitors must enter the
+password before GhostlyShare forwards traffic to the local app.
+
+Use it for private demos, temporary reviews, and quick tests. Do not share the
+password publicly, and do not use password protection as a reason to expose sensitive
+or internal services.
 
 ## What Happens When You Stop Sharing
 
