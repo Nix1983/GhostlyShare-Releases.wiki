@@ -12,6 +12,7 @@ different between Windows and Linux.
 
 - [Getting Started](Getting-Started)
 - [Installation and Updates](Installation-and-Updates)
+- [Command Line Interface](Command-Line-Interface)
 - [Security and Privacy](Security-and-Privacy)
 - [App Detection](App-Detection)
 - [App Merging](App-Merging)
@@ -32,6 +33,7 @@ different between Windows and Linux.
 - Create random public links without an account or domain.
 - Use your own custom domain with Cloudflare.
 - Add optional password protection per public link.
+- Use `ghs` from a terminal for scan, share, Cloudflare, doctor, and JSON workflows.
 - See link readiness and offline states while sharing.
 
 ## What GhostlyShare Is For
@@ -71,6 +73,16 @@ services, random background ports, and weakly identified HTTP endpoints.
 5. Select Go Public.
 6. Copy or open the public URL.
 7. Stop sharing when you are done.
+
+For terminal workflows, use:
+
+```bash
+ghs scan
+ghs share 3000
+```
+
+The CLI keeps the public link active while `ghs share` is running. Press `Ctrl+C`
+to stop sharing and clean up.
 
 If your app does not appear, see [App Detection](App-Detection) and
 [Troubleshooting](Troubleshooting).

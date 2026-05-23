@@ -9,9 +9,16 @@ Install GhostlyShare from the Microsoft Store:
 The Windows package is distributed through the Microsoft Store. Updates are handled
 by the Store.
 
-## Ubuntu and Debian
+If you want the command-line tool, download `GhostlyShareCLI_win-x64.zip` from the
+latest GitHub release. The ZIP contains a single self-contained `ghs.exe`.
 
-Download the latest `.deb` package:
+Because the Windows CLI is a direct unsigned executable download, Windows may show
+a SmartScreen or Microsoft Defender warning when you run it. Only run it after
+verifying that it came from the official GhostlyShare release page.
+
+## Ubuntu and Debian Desktop App
+
+Download the latest desktop `.deb` package:
 
 [Latest Linux release](https://github.com/Nix1983/GhostlyShare-Releases/releases/latest)
 
@@ -28,6 +35,23 @@ Start it from the application launcher, or run:
 ghostlyshare
 ```
 
+## Ubuntu and Debian CLI
+
+Download the latest CLI `.deb` package:
+
+```bash
+wget -O /tmp/GhostlyShareCLI-linux-x64.deb https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/GhostlyShareCLI-linux-x64.deb
+sudo apt install /tmp/GhostlyShareCLI-linux-x64.deb
+```
+
+Run:
+
+```bash
+ghs --help
+```
+
+The CLI package installs `/usr/bin/ghs`. It does not install the desktop app.
+
 ## Why `apt install ./package.deb` Is Preferred
 
 Use `apt install` instead of plain `dpkg -i` whenever possible.
@@ -42,23 +66,31 @@ GhostlyShare's Linux package depends on desktop and system tools such as:
 - X11 and graphics libraries used by the desktop UI.
 - `ca-certificates`, used for HTTPS communication.
 
+The CLI package is lighter than the desktop package and does not require the desktop
+UI libraries.
+
 ## Updating on Ubuntu or Debian
 
-Download the newest `.deb` from the latest release and install it again:
+Download the newest `.deb` from the latest release and install it again. Desktop and
+CLI packages are separate, so update the package you use:
 
 ```bash
 wget -O /tmp/GhostlyShare-linux-x64.deb https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/GhostlyShare-linux-x64.deb
 sudo apt install /tmp/GhostlyShare-linux-x64.deb
+
+wget -O /tmp/GhostlyShareCLI-linux-x64.deb https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/GhostlyShareCLI-linux-x64.deb
+sudo apt install /tmp/GhostlyShareCLI-linux-x64.deb
 ```
 
 ## Uninstalling on Ubuntu or Debian
 
 ```bash
 sudo apt remove ghostlyshare
+sudo apt remove ghostlyshare-cli
 ```
 
-This removes the installed app. User settings, logs, cached Cloudflare binaries,
-and desktop keyring secrets may remain in your user profile.
+This removes the installed package. User settings, logs, cached Cloudflare binaries,
+and keyring secrets may remain in your user profile.
 
 See [Cleanup and Uninstall](Cleanup-and-Uninstall) for more detail about package
 files, local app data, cached tunnel files, and stored tokens.
@@ -75,6 +107,18 @@ The launcher command is:
 
 ```text
 /usr/bin/ghostlyshare
+```
+
+The CLI package installs:
+
+```text
+/usr/lib/ghostlyshare-cli
+```
+
+The CLI command is:
+
+```text
+/usr/bin/ghs
 ```
 
 User state is stored under the Linux user state directory, usually:

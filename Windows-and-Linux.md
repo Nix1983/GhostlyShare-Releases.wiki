@@ -15,6 +15,7 @@ There are still platform differences because desktop integration is different.
 Windows uses:
 
 - Microsoft Store packaging.
+- Optional direct-download CLI ZIP with `ghs.exe`.
 - Windows desktop process metadata.
 - Windows service detection.
 - Windows DPAPI for secure token storage.
@@ -35,6 +36,7 @@ The public Linux package targets Ubuntu and Debian `.deb` systems.
 
 Linux uses:
 
+- Separate desktop and CLI `.deb` packages.
 - `/proc` to discover listening ports and owning processes.
 - Linux user IDs and cgroups to distinguish user processes from services.
 - XDG directories for user state.
@@ -97,6 +99,7 @@ issues.
 | Random public URLs | Yes | Yes |
 | Custom domains | Yes | Yes, requires Secret Service / `secret-tool` |
 | App detection | Yes | Yes |
+| CLI package | Windows ZIP with `ghs.exe` | Separate `.deb` with `/usr/bin/ghs` |
 | Single instance | Yes | Yes |
 | Normal close stops tunnels | Yes | Yes |
 | Store update flow | Microsoft Store | Manual `.deb` update |
@@ -113,5 +116,5 @@ The main remaining user-visible differences are:
 - Linux desktop tray and focus behavior can vary by desktop.
 - Linux custom-domain storage depends on a working Secret Service keyring.
 - Linux updates are currently installed by downloading and installing the newest
-  `.deb`.
+  desktop or CLI `.deb`.
 - Automatic startup is not the same as the Windows packaged startup task.

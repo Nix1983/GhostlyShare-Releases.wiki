@@ -52,6 +52,16 @@ ghostlyshare
 Detected apps appear automatically. The scan is repeated while GhostlyShare is open.
 If you start an app after GhostlyShare is already running, wait a few seconds.
 
+If you prefer a terminal workflow, use the `ghs` CLI instead:
+
+```bash
+ghs scan
+ghs share 3000
+```
+
+See [Command Line Interface](Command-Line-Interface) for CLI installation, custom
+domains, password protection, JSON output, and scripting notes.
+
 ## Share an App
 
 Choose the app and select Go Public.

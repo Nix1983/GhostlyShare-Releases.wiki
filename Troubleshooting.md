@@ -126,6 +126,15 @@ echo $XDG_SESSION_TYPE
 echo $DESKTOP_SESSION
 ```
 
+## Windows Warns Before Running `ghs.exe`
+
+The Windows CLI ZIP contains a single self-contained `ghs.exe`. Because it is a
+direct unsigned executable download, Windows may show a SmartScreen or Microsoft
+Defender warning the first time you run it.
+
+Verify that the ZIP came from the official GhostlyShare release page before running
+it. If you want the signed desktop install flow, use the Microsoft Store package.
+
 ## I Accidentally Started GhostlyShare Twice
 
 GhostlyShare prevents multiple instances for the same user session.
