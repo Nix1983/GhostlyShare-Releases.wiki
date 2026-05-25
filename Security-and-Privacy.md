@@ -30,6 +30,10 @@ This is useful for private demos and temporary testing, but the local app should
 still be treated carefully. Password protection is not a full user-management system
 and does not replace careful sharing.
 
+Password visitor sessions expire. The default is 30 minutes, and failed password
+attempts from the same visitor are locked for 5 minutes after the configured limit
+is reached. See [Password Protection](Password-Protection) for the exact behavior.
+
 ## Public Issues
 
 Never post these in public GitHub issues:

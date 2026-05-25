@@ -20,6 +20,19 @@ affect public links.
 Cloudflare Quick Tunnel readiness can take a moment. Custom domains can take longer
 because DNS and Cloudflare routing need time to settle.
 
+## Rate Limits and Active Tunnels
+
+GhostlyShare allows up to 3 public apps at the same time. If 3 apps are already
+active, stop one before sharing another.
+
+Random `trycloudflare.com` links can also be paused locally if Cloudflare reports
+quick-tunnel rate limiting. GhostlyShare uses cooldowns of 1 hour, then 3 hours,
+then up to 6 hours for later consecutive rate limits. A successful tunnel start
+clears the saved cooldown.
+
+See [Rate Limits and Sessions](Rate-Limits-and-Sessions) for the exact session and
+cooldown behavior.
+
 ## Security Limits
 
 Password protection protects the public GhostlyShare link, but users should still

@@ -18,6 +18,7 @@ different between Windows and Linux.
 - [App Merging](App-Merging)
 - [Going Public](Going-Public)
 - [Password Protection](Password-Protection)
+- [Rate Limits and Sessions](Rate-Limits-and-Sessions)
 - [Custom Domains](Custom-Domains)
 - [Cleanup and Uninstall](Cleanup-and-Uninstall)
 - [Known Limitations](Known-Limitations)
@@ -35,6 +36,8 @@ different between Windows and Linux.
 - Add optional password protection per public link.
 - Use `ghs` from a terminal for scan, share, Cloudflare, doctor, and JSON workflows.
 - See link readiness and offline states while sharing.
+- Understand public-session lifetime, password-session expiration, and Cloudflare
+  quick-tunnel cooldowns.
 
 ## What GhostlyShare Is For
 
@@ -83,6 +86,11 @@ ghs share 3000
 
 The CLI keeps the public link active while `ghs share` is running. Press `Ctrl+C`
 to stop sharing and clean up.
+
+GhostlyShare allows up to 3 public apps at the same time. Password-protected links
+use temporary browser sessions that expire, and random public links may be paused
+locally if Cloudflare rate-limits quick-tunnel creation. See
+[Rate Limits and Sessions](Rate-Limits-and-Sessions) for exact behavior.
 
 If your app does not appear, see [App Detection](App-Detection) and
 [Troubleshooting](Troubleshooting).

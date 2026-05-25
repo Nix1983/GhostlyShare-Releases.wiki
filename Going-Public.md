@@ -60,6 +60,11 @@ treated as permanent app addresses.
 
 Random URLs work without a GhostlyShare account, custom domain, or Cloudflare setup.
 
+If Cloudflare rate-limits quick-tunnel creation, GhostlyShare pauses random URL
+starts locally before trying again. The first cooldown is 1 hour, then 3 hours, then
+up to 6 hours for later consecutive rate limits. See
+[Rate Limits and Sessions](Rate-Limits-and-Sessions).
+
 ## Custom URLs
 
 Custom mode uses your Cloudflare account to create or reuse a managed tunnel and DNS
@@ -83,6 +88,10 @@ Use it for private demos, temporary reviews, and quick tests. Do not share the
 password publicly, and do not use password protection as a reason to expose sensitive
 or internal services.
 
+By default, a successful visitor password session lasts 30 minutes. Failed password
+attempts are locked for 5 minutes after the configured limit is reached. See
+[Password Protection](Password-Protection) for the exact visitor flow.
+
 ## What Happens When You Stop Sharing
 
 When you stop sharing from an app card, GhostlyShare disables forwarding for that
@@ -104,3 +113,7 @@ That means:
 - A `cloudflared` process existing does not always mean the public link is active.
 - A stopped app may make the public URL show an offline response.
 - Closing GhostlyShare normally should stop the Cloudflare processes.
+
+GhostlyShare allows up to 3 public apps at the same time. If all 3 are active, stop
+one before sharing another. If warm but inactive tunnel slots are full, GhostlyShare
+may stop the oldest inactive one to make room.

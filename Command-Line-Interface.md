@@ -35,9 +35,11 @@ If you want the desktop app, install `GhostlyShare-linux-x64.deb` separately.
 ghs --help
 ghs version
 ghs scan
+ghs scan --json
 ghs share 5173
 ghs share http://localhost:3000
 ghs doctor
+ghs doctor --json
 ```
 
 Cloudflare custom-domain token commands:
@@ -84,6 +86,11 @@ GhostlyShare then stops the tunnel and cleans up the public link.
 There is no `ghs stop`, `ghs list`, or background session management in the current
 CLI. The running `ghs share` process is the active sharing session.
 
+If the terminal closes or the process is killed forcefully, GhostlyShare may not
+get a chance to run all cleanup steps. For custom domains, that can leave a
+temporary Cloudflare DNS record or tunnel behind until it is cleaned up later or
+removed manually.
+
 ## Custom Domains
 
 Custom domains use your saved Cloudflare API token:
@@ -118,11 +125,34 @@ ghs share 5173 --password
 Read the password from an environment variable for scripts:
 
 ```bash
-GHS_SHARE_PASSWORD="secret" ghs share 5173 --password-env GHS_SHARE_PASSWORD
+GHS_SHARE_PASSWORD="secret123" ghs share 5173 --password-env GHS_SHARE_PASSWORD
 ```
 
 Do not put passwords directly in command-line arguments, because shell history can
 store them.
+
+Password rules and options:
+
+- Passwords must be 8 to 32 characters.
+- `--password` prompts twice and requires confirmation.
+- `--password-env <name>` reads one environment variable and does not echo it.
+- `--password` and `--password-env` cannot be combined.
+- `--password-attempts <number>` sets how many wrong passwords are allowed from
+  the same visitor before lockout. Allowed values are 3 to 10. Default is 3.
+- The lockout lasts 5 minutes. A correct password is still blocked while that
+  visitor is locked out.
+- `--password-session-minutes <number>` sets how long a successful visitor
+  password session stays valid. Allowed values are 5 to 1440 minutes. Default is
+  30 minutes.
+
+Example with custom password behavior:
+
+```bash
+ghs share 5173 --password --password-attempts 5 --password-session-minutes 60
+```
+
+The attempt and session options only matter when password protection is enabled
+with `--password` or `--password-env`.
 
 ## Script Output
 
@@ -140,6 +170,13 @@ ghs share 5173 --url-only
 
 `--json` and `--url-only` cannot be combined.
 
+In JSON mode, `ghs share` writes newline-delimited JSON events to standard output.
+Random URL sharing emits `starting`, `ready`, `stopping`, and `stopped`. Custom
+domain sharing also emits `dns_creating`, `dns_ready`, and `dns_deleted`.
+
+In `--url-only` mode, the public URL is the only standard-output line when the
+link is ready. Progress and shutdown messages go to standard error.
+
 ## Doctor
 
 Use `doctor` to check common sharing prerequisites:
@@ -150,3 +187,9 @@ ghs doctor
 
 It checks network, proxy, DNS, loopback, and tunnel readiness. On Linux it can also
 help identify missing dependency or certificate issues.
+
+Use JSON for scripts:
+
+```bash
+ghs doctor --json
+```

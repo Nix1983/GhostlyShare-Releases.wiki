@@ -40,6 +40,24 @@ Not always immediately. GhostlyShare may keep tunnel processes warm while it is
 running, but forwarding for the missing app is disabled once the app is detected as
 gone.
 
+## How long does a CLI share last?
+
+Only while `ghs share` is running. The CLI is not a background daemon and does not
+have separate `ghs stop` or `ghs list` commands. Press `Ctrl+C` to stop sharing and
+clean up.
+
+## How long does password access last?
+
+The default successful visitor password session is 30 minutes. The desktop app lets
+you choose 5 minutes, 15 minutes, 30 minutes, 1 hour, 4 hours, or 24 hours. The CLI
+can set 5 to 1440 minutes with `--password-session-minutes`.
+
+## Why am I rate-limited?
+
+Random `trycloudflare.com` links use Cloudflare quick tunnels. If Cloudflare rejects
+new quick tunnels because too many were created recently, GhostlyShare waits locally
+before trying again. See [Rate Limits and Sessions](Rate-Limits-and-Sessions).
+
 ## Is Windows or Linux better supported?
 
 The main sharing flow is supported on both Windows and Ubuntu/Debian Linux.

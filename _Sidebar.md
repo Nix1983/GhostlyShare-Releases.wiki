@@ -9,6 +9,7 @@
 - [App Merging](App-Merging)
 - [Going Public](Going-Public)
 - [Password Protection](Password-Protection)
+- [Rate Limits and Sessions](Rate-Limits-and-Sessions)
 - [Custom Domains](Custom-Domains)
 - [Cleanup and Uninstall](Cleanup-and-Uninstall)
 - [Known Limitations](Known-Limitations)

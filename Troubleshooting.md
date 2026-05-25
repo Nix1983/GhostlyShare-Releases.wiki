@@ -71,6 +71,16 @@ This is usually caused by:
 - The local app still compiling or restarting.
 - Browser or network caching of an early failure.
 
+## Public Links Are Temporarily Limited
+
+If Cloudflare rejects random quick-tunnel creation because too many public links
+were created recently, GhostlyShare waits before trying again. The cooldown is 1
+hour for the first detected quick-tunnel rate limit, 3 hours for the next
+consecutive one, and up to 6 hours after that.
+
+An active cooldown is saved locally and is cleared after a successful tunnel start.
+See [Rate Limits and Sessions](Rate-Limits-and-Sessions).
+
 ## `cloudflared` Is Still Running
 
 If GhostlyShare is open, this can be normal. GhostlyShare may keep tunnel processes

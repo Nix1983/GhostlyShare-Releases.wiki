@@ -77,7 +77,7 @@ When setting up a custom URL, GhostlyShare can:
 
 - Create a Cloudflare tunnel.
 - Configure tunnel ingress.
-- Create a DNS record for your hostname.
+- Create a proxied CNAME DNS record for your hostname with Cloudflare automatic TTL.
 - Start a managed `cloudflared` tunnel process.
 - Save a reusable session entry for the selected app and hostname.
 
@@ -101,6 +101,10 @@ link should work.
 Custom domains can also use optional password protection when it is enabled before
 going public. Visitors must enter the password before GhostlyShare forwards traffic
 to the local app.
+
+The custom-domain resources are temporary for the current GhostlyShare run. When
+sharing stops normally, GhostlyShare attempts to remove the managed DNS record and
+Cloudflare tunnel. If GhostlyShare is force-killed, cleanup may not finish.
 
 ## Cleanup
 
