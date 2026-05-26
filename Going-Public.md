@@ -92,6 +92,21 @@ By default, a successful visitor password session lasts 30 minutes. Failed passw
 attempts are locked for 5 minutes after the configured limit is reached. See
 [Password Protection](Password-Protection) for the exact visitor flow.
 
+## Link Lifetime
+
+You can choose an optional link lifetime before going public. When a lifetime is
+active, GhostlyShare automatically stops sharing the public link after the selected
+time.
+
+Common choices include 15 minutes, 30 minutes, 1 hour, 3 hours, 1 day, Today, or a
+custom duration. Custom values can be up to 40 days, 23 hours, and 59 minutes.
+
+The timer starts when the public link successfully goes online. If you stop sharing
+manually, the timer is cancelled. If you start sharing again later, a new timer
+starts from the selected lifetime.
+
+See [Link Lifetime](Link-Lifetime) for desktop and CLI examples.
+
 ## What Happens When You Stop Sharing
 
 When you stop sharing from an app card, GhostlyShare disables forwarding for that

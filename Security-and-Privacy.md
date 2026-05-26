@@ -34,6 +34,16 @@ Password visitor sessions expire. The default is 30 minutes, and failed password
 attempts from the same visitor are locked for 5 minutes after the configured limit
 is reached. See [Password Protection](Password-Protection) for the exact behavior.
 
+## Link Lifetime
+
+Link lifetime can automatically take a public link offline after a selected time.
+This is useful for demos and short tests where you do not want a link to stay open
+by accident.
+
+Link lifetime is not access control. Anyone with the link can still reach it until
+it expires, unless password protection is also enabled. See
+[Link Lifetime](Link-Lifetime) for limits and CLI examples.
+
 ## Public Issues
 
 Never post these in public GitHub issues:

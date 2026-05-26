@@ -17,6 +17,7 @@ different between Windows and Linux.
 - [App Detection](App-Detection)
 - [App Merging](App-Merging)
 - [Going Public](Going-Public)
+- [Link Lifetime](Link-Lifetime)
 - [Password Protection](Password-Protection)
 - [Rate Limits and Sessions](Rate-Limits-and-Sessions)
 - [Custom Domains](Custom-Domains)
@@ -34,6 +35,7 @@ different between Windows and Linux.
 - Create random public links without an account or domain.
 - Use your own custom domain with Cloudflare.
 - Add optional password protection per public link.
+- Add an optional link lifetime so public links go offline automatically.
 - Use `ghs` from a terminal for scan, share, Cloudflare, doctor, and JSON workflows.
 - See link readiness and offline states while sharing.
 - Understand public-session lifetime, password-session expiration, and Cloudflare
@@ -88,7 +90,8 @@ The CLI keeps the public link active while `ghs share` is running. Press `Ctrl+C
 to stop sharing and clean up.
 
 GhostlyShare allows up to 3 public apps at the same time. Password-protected links
-use temporary browser sessions that expire, and random public links may be paused
+use temporary browser sessions that expire. Public links can also have an optional
+lifetime that stops sharing automatically. Random public links may be paused
 locally if Cloudflare rate-limits quick-tunnel creation. See
 [Rate Limits and Sessions](Rate-Limits-and-Sessions) for exact behavior.
 

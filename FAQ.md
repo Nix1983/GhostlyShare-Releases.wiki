@@ -46,6 +46,15 @@ Only while `ghs share` is running. The CLI is not a background daemon and does n
 have separate `ghs stop` or `ghs list` commands. Press `Ctrl+C` to stop sharing and
 clean up.
 
+You can also add `--expires-after`, for example `ghs share 5173 --expires-after
+15m`, to stop sharing automatically after the selected lifetime.
+
+## Can GhostlyShare stop a public link automatically?
+
+Yes. Use Link Lifetime in the desktop app, or use `--expires-after` in the CLI.
+The allowed range is 1 minute to 40 days, 23 hours, and 59 minutes. `today` keeps
+the link online until the end of the current local day.
+
 ## How long does password access last?
 
 The default successful visitor password session is 30 minutes. The desktop app lets

@@ -21,6 +21,32 @@ Keep the terminal process open while the public link should work. Press `Ctrl+C`
 stop sharing and let GhostlyShare clean up. There is no CLI background daemon and
 no separate `ghs stop` or `ghs list` command.
 
+## Public Link Lifetime
+
+A public sharing session can have an optional lifetime. When the lifetime expires,
+GhostlyShare stops sharing the public link automatically.
+
+In the desktop app, choose the clock option before going public. In the CLI, use
+`--expires-after`:
+
+```bash
+ghs share 5173 --expires-after 15m
+ghs share 5173 --expires-after today
+```
+
+Limits:
+
+| Setting | Behavior |
+|:--|:--|
+| Minimum lifetime | 1 minute |
+| Maximum lifetime | 40 days, 23 hours, 59 minutes |
+| Desktop custom minutes | 0 to 59 |
+| Desktop custom hours | 0 to 23 |
+| Desktop custom days | 0 to 40 |
+
+The lifetime starts after the public link is successfully online. Manual stop,
+closing GhostlyShare, or stopping the CLI process ends the session earlier.
+
 ## Three Public Apps Maximum
 
 GhostlyShare allows up to 3 public apps at the same time. This limit is intentional:

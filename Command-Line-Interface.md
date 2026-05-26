@@ -38,6 +38,7 @@ ghs scan
 ghs scan --json
 ghs share 5173
 ghs share http://localhost:3000
+ghs share 5173 --expires-after 15m
 ghs doctor
 ghs doctor --json
 ```
@@ -154,6 +155,30 @@ ghs share 5173 --password --password-attempts 5 --password-session-minutes 60
 The attempt and session options only matter when password protection is enabled
 with `--password` or `--password-env`.
 
+## Link Lifetime
+
+Use `--expires-after` to stop sharing automatically after a selected time:
+
+```bash
+ghs share 5173 --expires-after 15m
+ghs share 5173 --expires-after 1h
+ghs share 5173 --expires-after 1d4h15m
+ghs share 5173 --expires-after today
+```
+
+The timer starts when the public link is ready. When the lifetime expires,
+GhostlyShare stops the sharing session and runs the normal cleanup.
+
+Accepted duration units:
+
+- `m`, `min`, `minute`, `minutes`
+- `h`, `hour`, `hours`
+- `d`, `day`, `days`
+- `today`
+
+Durations can be combined, such as `1d4h15m`. The allowed range is 1 minute to
+40 days, 23 hours, and 59 minutes. Values above that limit are rejected.
+
 ## Script Output
 
 JSON event output:
@@ -172,7 +197,9 @@ ghs share 5173 --url-only
 
 In JSON mode, `ghs share` writes newline-delimited JSON events to standard output.
 Random URL sharing emits `starting`, `ready`, `stopping`, and `stopped`. Custom
-domain sharing also emits `dns_creating`, `dns_ready`, and `dns_deleted`.
+domain sharing also emits `dns_creating`, `dns_ready`, and `dns_deleted`. If
+`--expires-after` is used, the `ready` event includes the expiration time as
+`expiresAtUtc`.
 
 In `--url-only` mode, the public URL is the only standard-output line when the
 link is ready. Progress and shutdown messages go to standard error.

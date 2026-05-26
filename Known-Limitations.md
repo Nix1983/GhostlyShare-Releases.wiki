@@ -12,6 +12,9 @@ production hosting.
 
 If the local app restarts or stops, the public link can show an offline response.
 
+Optional link lifetimes can be set up to 40 days, 23 hours, and 59 minutes. Longer
+automatic lifetimes are not currently accepted.
+
 ## Network Conditions
 
 VPNs, firewalls, proxies, DNS settings, corporate networks, and browser caches can
