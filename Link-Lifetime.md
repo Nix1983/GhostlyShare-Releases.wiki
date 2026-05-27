@@ -11,8 +11,9 @@ online only for a limited time.
 
 ## Desktop App
 
-In the desktop app, use the clock button on a local app card before selecting
-**Go Public**.
+In the desktop app, use the clock button on a local app card. You can set the
+lifetime before selecting **Go Public**, or open the same clock settings while the
+app is already live.
 
 You can choose:
 
@@ -44,8 +45,15 @@ Custom values:
 The total custom lifetime must be at least 1 minute and can be at most
 40 days, 23 hours, and 59 minutes.
 
-When a lifetime is active, the live app card shows a clock indicator. Its tooltip
-shows when the public link will go offline.
+When a lifetime is active, the live app card shows the clock button in its active
+state. Its tooltip shows when the public link will go offline.
+
+While a link is live:
+
+- Changing the lifetime applies to the current public link immediately.
+- Choosing **Open** and applying removes the timer. The current link stays live until
+  you stop sharing manually or another normal stop condition happens.
+- Choosing a duration again starts a new timer for the current live link.
 
 ## Command Line
 
@@ -90,6 +98,11 @@ If you stop sharing manually before the timer ends, the timer is cancelled.
 
 If you start sharing again later, a new timer starts from the full selected
 lifetime.
+
+If you change the lifetime while a link is already live, GhostlyShare replaces the
+current timer. Duration presets and custom durations start counting from when you
+apply the change. **Today** still means until the end of the current local day on
+your computer.
 
 ## What Happens When Time Runs Out
 

@@ -26,8 +26,8 @@ no separate `ghs stop` or `ghs list` command.
 A public sharing session can have an optional lifetime. When the lifetime expires,
 GhostlyShare stops sharing the public link automatically.
 
-In the desktop app, choose the clock option before going public. In the CLI, use
-`--expires-after`:
+In the desktop app, choose the clock option before going public or while the link
+is live. In the CLI, use `--expires-after` when starting `ghs share`:
 
 ```bash
 ghs share 5173 --expires-after 15m
@@ -46,6 +46,9 @@ Limits:
 
 The lifetime starts after the public link is successfully online. Manual stop,
 closing GhostlyShare, or stopping the CLI process ends the session earlier.
+
+If you change the desktop lifetime while the link is live, GhostlyShare replaces
+the current timer. Choosing **Open** removes the timer for the current link.
 
 ## Three Public Apps Maximum
 
@@ -121,6 +124,10 @@ The password cookie is tied to the current tunnel route session and signed with 
 route-specific secret. It expires at the configured time and is invalid after the
 link is stopped and started again. The session is not sliding; continuing to browse
 does not extend the original expiration.
+
+In the desktop app, changing or removing password protection while a link is live
+also rotates the route session. Existing visitor password cookies from the previous
+settings are invalid for new requests.
 
 During password lockout, GhostlyShare returns `429 Too Many Requests` with
 `Retry-After: 300`. Even the correct password is rejected until the 5-minute lockout

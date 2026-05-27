@@ -58,7 +58,8 @@ starts a secure tunnel and forwards public traffic back to your local app.
 
 Random public links work without a GhostlyShare account, custom domain, or Cloudflare
 setup. Custom domains require your own Cloudflare-managed domain and Cloudflare API
-token. Optional password protection can be enabled before going public.
+token. In the desktop app, optional password protection and link lifetime can be set
+before sharing and adjusted while a link is live.
 
 ## What GhostlyShare Is Not
 

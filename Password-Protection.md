@@ -5,8 +5,9 @@ Password protection is optional per public link.
 When enabled, visitors must enter the password before GhostlyShare forwards traffic
 to the selected local app.
 
-Password protection applies to both random URLs and custom domains. It is configured
-per public link before sharing starts.
+Password protection applies to both random URLs and custom domains. In the desktop
+app, it can be configured before sharing starts or while the link is live. In the
+CLI, password protection is configured when `ghs share` starts.
 
 ## When To Use It
 
@@ -29,6 +30,26 @@ configuration. It creates a salted PBKDF2-SHA256 hash for verification while the
 link is running. In the desktop app, the current runtime password can be kept in
 memory for the current app session so it can be copied or reused while GhostlyShare
 is open.
+
+## Desktop Live Changes
+
+In the desktop app, the key button opens the password protection settings in both
+local-only and live states.
+
+While a link is live, you can:
+
+- Enable password protection for the current public link.
+- Change the password or failed-attempt limit.
+- Change the visitor password-session duration.
+- Remove password protection again.
+
+Live changes apply immediately without restarting the tunnel. Existing HTTP or
+WebSocket connections are not forcibly closed, but new requests use the updated
+password rules.
+
+When password protection is changed or removed, GhostlyShare rotates the route
+session. Existing visitor password cookies for the previous settings are no longer
+valid.
 
 ## Visitor Login Flow
 
@@ -90,6 +111,9 @@ Password sessions are not permanent and are not a user account. When the configu
 time expires, the visitor must enter the password again. Stopping and starting the
 link also creates a new tunnel route session, so old password cookies no longer
 authorize the new run.
+
+Changing password settings while the desktop link is live also creates a new route
+session, so old password cookies no longer authorize new requests.
 
 ## CLI Examples
 

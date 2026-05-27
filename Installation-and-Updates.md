@@ -16,11 +16,15 @@ Because the Windows CLI is a direct unsigned executable download, Windows may sh
 a SmartScreen or Microsoft Defender warning when you run it. Only run it after
 verifying that it came from the official GhostlyShare release page.
 
-## Ubuntu and Debian Desktop App
+## Linux Desktop App on Ubuntu and Debian
+
+Choose this package if you want the graphical GhostlyShare desktop app. It includes
+the app window, tray workflow, local app detection, QR code view, password settings,
+link lifetime settings, and custom-domain setup screens.
 
 Download the latest desktop `.deb` package:
 
-[Latest Linux release](https://github.com/Nix1983/GhostlyShare-Releases/releases/latest)
+[Download `GhostlyShare-linux-x64.deb`](https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/GhostlyShare-linux-x64.deb)
 
 Install it with `apt` so dependencies are installed as well:
 
@@ -35,7 +39,13 @@ Start it from the application launcher, or run:
 ghostlyshare
 ```
 
-## Ubuntu and Debian CLI
+The desktop package installs `/usr/bin/ghostlyshare`. It does not install the
+`ghs` command-line tool.
+
+## Linux CLI on Ubuntu and Debian
+
+Choose this package if you want the terminal command for scripts, servers, CI
+helpers, or SSH sessions. It does not install the graphical desktop app.
 
 Download the latest CLI `.deb` package:
 
@@ -51,6 +61,7 @@ ghs --help
 ```
 
 The CLI package installs `/usr/bin/ghs`. It does not install the desktop app.
+If you also want the desktop app, install `GhostlyShare-linux-x64.deb` separately.
 
 ## Why `apt install ./package.deb` Is Preferred
 
@@ -59,7 +70,7 @@ Use `apt install` instead of plain `dpkg -i` whenever possible.
 `apt` installs the package and resolves dependencies. `dpkg -i` only installs the
 package file and may leave dependencies missing until you repair them manually.
 
-GhostlyShare's Linux package depends on desktop and system tools such as:
+GhostlyShare's desktop package depends on desktop and system tools such as:
 
 - `libsecret-tools`, used for secure custom-domain token storage.
 - `xdg-utils`, used for opening folders and system desktop actions.
@@ -72,20 +83,33 @@ UI libraries.
 ## Updating on Ubuntu or Debian
 
 Download the newest `.deb` from the latest release and install it again. Desktop and
-CLI packages are separate, so update the package you use:
+CLI packages are separate, so update the package you use.
+
+Update the desktop app:
 
 ```bash
 wget -O /tmp/GhostlyShare-linux-x64.deb https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/GhostlyShare-linux-x64.deb
 sudo apt install /tmp/GhostlyShare-linux-x64.deb
+```
 
+Update the CLI:
+
+```bash
 wget -O /tmp/GhostlyShareCLI-linux-x64.deb https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/GhostlyShareCLI-linux-x64.deb
 sudo apt install /tmp/GhostlyShareCLI-linux-x64.deb
 ```
 
 ## Uninstalling on Ubuntu or Debian
 
+Remove the desktop app:
+
 ```bash
 sudo apt remove ghostlyshare
+```
+
+Remove the CLI:
+
+```bash
 sudo apt remove ghostlyshare-cli
 ```
 

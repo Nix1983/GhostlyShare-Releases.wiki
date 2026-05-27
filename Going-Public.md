@@ -81,8 +81,10 @@ Cloudflare tunnel routing.
 
 ## Password Protection
 
-If password protection is enabled before going public, visitors must enter the
-password before GhostlyShare forwards traffic to the local app.
+If password protection is enabled, visitors must enter the password before
+GhostlyShare forwards traffic to the local app. In the desktop app, you can enable,
+change, or remove password protection before going public or while the link is
+already live.
 
 Use it for private demos, temporary reviews, and quick tests. Do not share the
 password publicly, and do not use password protection as a reason to expose sensitive
@@ -92,11 +94,15 @@ By default, a successful visitor password session lasts 30 minutes. Failed passw
 attempts are locked for 5 minutes after the configured limit is reached. See
 [Password Protection](Password-Protection) for the exact visitor flow.
 
+When password settings are changed while a desktop link is live, the change applies
+immediately and existing visitor password cookies for the old settings stop working.
+
 ## Link Lifetime
 
-You can choose an optional link lifetime before going public. When a lifetime is
-active, GhostlyShare automatically stops sharing the public link after the selected
-time.
+You can choose an optional link lifetime before going public. In the desktop app,
+you can also change or remove the lifetime while the link is live. When a lifetime
+is active, GhostlyShare automatically stops sharing the public link after the
+selected time.
 
 Common choices include 15 minutes, 30 minutes, 1 hour, 3 hours, 1 day, Today, or a
 custom duration. Custom values can be up to 40 days, 23 hours, and 59 minutes.
@@ -104,6 +110,9 @@ custom duration. Custom values can be up to 40 days, 23 hours, and 59 minutes.
 The timer starts when the public link successfully goes online. If you stop sharing
 manually, the timer is cancelled. If you start sharing again later, a new timer
 starts from the selected lifetime.
+
+If you change the lifetime while the desktop link is live, GhostlyShare replaces
+the current timer for that live link.
 
 See [Link Lifetime](Link-Lifetime) for desktop and CLI examples.
 
