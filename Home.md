@@ -17,6 +17,7 @@ different between Windows and Linux.
 - [App Detection](App-Detection)
 - [App Merging](App-Merging)
 - [Going Public](Going-Public)
+- [Traffic Statistics](Traffic-Statistics)
 - [Link Lifetime](Link-Lifetime)
 - [Password Protection](Password-Protection)
 - [Rate Limits and Sessions](Rate-Limits-and-Sessions)
@@ -36,6 +37,8 @@ different between Windows and Linux.
 - Use your own custom domain with Cloudflare.
 - Add optional password protection per public link.
 - Add an optional link lifetime so public links go offline automatically.
+- See simple live statistics for a public link, including requests, visitors, and active users.
+- Automatically return unreachable public links to local-only mode.
 - Use `ghs` from a terminal for scan, share, Cloudflare, doctor, and JSON workflows.
 - See link readiness and offline states while sharing.
 - Understand public-session lifetime, password-session expiration, and Cloudflare

@@ -59,6 +59,39 @@ Check:
 For custom domains, wait longer before assuming failure. DNS and Cloudflare routing
 can take time to settle.
 
+## GhostlyShare Stopped My Public Link Automatically
+
+GhostlyShare checks live public links. If the public URL is no longer reachable,
+GhostlyShare stops sharing and returns the app to Local Only.
+
+Check:
+
+- Is the local app still running?
+- Does the local URL work in your browser?
+- Did the computer go to sleep, change Wi-Fi, or switch VPN?
+- Did your network, firewall, proxy, or DNS change?
+
+After checking those things, select Go Public again.
+
+With Random mode, the next start usually creates a new public URL. With Custom mode,
+GhostlyShare reconnects the same configured hostname.
+
+## Requests Look Higher Than Expected
+
+This can be normal. One browser page load can create many public requests, such as
+HTML, JavaScript, CSS, images, API calls, `favicon.ico`, or real-time framework
+connections.
+
+The Requests number is a request counter, not a visitor counter.
+
+## Active Users Went Back To Zero
+
+This can be normal for regular web pages and APIs. If there is no new public
+activity for about one minute, a visitor is no longer shown as active.
+
+Long-running connections such as WebSockets, server-sent events, or streaming
+responses stay active while the connection is open.
+
 ## Go Public Takes Longer Than Expected
 
 Go Public waits for Cloudflare tunnel setup, but a URL may still need a few seconds

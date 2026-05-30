@@ -84,6 +84,10 @@ ghs share http://localhost:3000
 The command stays open while sharing is active. Press `Ctrl+C` to stop sharing.
 GhostlyShare then stops the tunnel and cleans up the public link.
 
+If the public link becomes unreachable while `ghs share` is running, GhostlyShare
+stops the sharing session cleanly and prints a short message before cleanup
+finishes.
+
 There is no `ghs stop`, `ghs list`, or background session management in the current
 CLI. The running `ghs share` process is the active sharing session.
 
@@ -197,9 +201,10 @@ ghs share 5173 --url-only
 
 In JSON mode, `ghs share` writes newline-delimited JSON events to standard output.
 Random URL sharing emits `starting`, `ready`, `stopping`, and `stopped`. Custom
-domain sharing also emits `dns_creating`, `dns_ready`, and `dns_deleted`. If
-`--expires-after` is used, the `ready` event includes the expiration time as
-`expiresAtUtc`.
+domain sharing also emits `dns_creating`, `dns_ready`, and `dns_deleted`. If the
+public link becomes unreachable, JSON mode emits `public_link_unreachable` before
+the normal cleanup events. If `--expires-after` is used, the `ready` event includes
+the expiration time as `expiresAtUtc`.
 
 In `--url-only` mode, the public URL is the only standard-output line when the
 link is ready. Progress and shutdown messages go to standard error.

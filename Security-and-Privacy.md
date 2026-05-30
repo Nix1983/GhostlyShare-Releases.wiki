@@ -44,6 +44,15 @@ Link lifetime is not access control. Anyone with the link can still reach it unt
 it expires, unless password protection is also enabled. See
 [Link Lifetime](Link-Lifetime) for limits and CLI examples.
 
+## Traffic Statistics
+
+Traffic statistics are simple local counters for the current public-link session.
+They can help you see basic activity such as requests, approximate visitors, and
+active users while a link is live.
+
+They are not full analytics, monitoring, access control, or a security audit. Do
+not use them as a reason to expose sensitive services.
+
 ## Public Issues
 
 Never post these in public GitHub issues:

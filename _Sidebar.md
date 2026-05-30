@@ -8,6 +8,7 @@
 - [App Detection](App-Detection)
 - [App Merging](App-Merging)
 - [Going Public](Going-Public)
+- [Traffic Statistics](Traffic-Statistics)
 - [Link Lifetime](Link-Lifetime)
 - [Password Protection](Password-Protection)
 - [Rate Limits and Sessions](Rate-Limits-and-Sessions)

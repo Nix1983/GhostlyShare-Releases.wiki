@@ -11,6 +11,8 @@ production hosting.
 - The local app must still answer locally while the public link is active.
 
 If the local app restarts or stops, the public link can show an offline response.
+If the public URL becomes unreachable, GhostlyShare may stop sharing automatically
+and return the app to Local Only.
 
 Optional link lifetimes can be set up to 40 days, 23 hours, and 59 minutes. Longer
 automatic lifetimes are not currently accepted.
@@ -19,6 +21,9 @@ automatic lifetimes are not currently accepted.
 
 VPNs, firewalls, proxies, DNS settings, corporate networks, and browser caches can
 affect public links.
+
+Sleep, network changes, VPN changes, or interrupted connectivity can also break an
+existing public link. If that happens, check the local app and start sharing again.
 
 Cloudflare Quick Tunnel readiness can take a moment. Custom domains can take longer
 because DNS and Cloudflare routing need time to settle.

@@ -55,6 +55,23 @@ Yes. Use Link Lifetime in the desktop app, or use `--expires-after` in the CLI.
 The allowed range is 1 minute to 40 days, 23 hours, and 59 minutes. `today` keeps
 the link online until the end of the current local day.
 
+GhostlyShare can also stop a live public link automatically if the public URL is no
+longer reachable. This can happen after sleep, network changes, VPN changes, or
+tunnel connectivity problems. Start sharing again after checking your local app and
+network.
+
+## Why is the request count higher than the number of visitors?
+
+Requests count public HTTP requests, not page visits. One browser visit can load
+HTML, scripts, styles, images, API calls, icons, and framework connections.
+
+## Why did Active go back to zero while my browser tab was open?
+
+For regular web pages and APIs, Active is based on recent public activity. If no
+new request arrives for about one minute, the visitor is no longer shown as active.
+WebSockets, server-sent events, and streaming responses stay active while the
+connection is open.
+
 ## How long does password access last?
 
 The default successful visitor password session is 30 minutes. The desktop app lets

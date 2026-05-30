@@ -12,6 +12,7 @@ GhostlyShare:
 4. Starts `cloudflared`.
 5. Waits until Cloudflare reports a public URL.
 6. Shows the URL in the app card.
+7. Checks that the public link stays reachable while it is live.
 
 The public URL is ready only after several systems agree with each other: your local
 app, GhostlyShare's local proxy, `cloudflared`, Cloudflare's edge, and sometimes
@@ -49,6 +50,41 @@ Useful checks:
 - Copy the public URL and try a fresh browser tab.
 - If using a custom domain, wait for DNS to settle.
 - Stop sharing and select Go Public again if the local app restarted during setup.
+
+## Automatic Public Link Checks
+
+After a link is live, GhostlyShare keeps checking whether the public URL is still
+reachable.
+
+If the public link becomes unreachable, GhostlyShare stops sharing it automatically
+and returns the app card to Local Only. In the desktop app, you will see a short
+warning. In the CLI, the running `ghs share` command stops cleanly with a message.
+
+This can happen when:
+
+- The local app stops or restarts.
+- Your computer goes to sleep.
+- Wi-Fi, VPN, DNS, or the network changes.
+- The Cloudflare tunnel or public route is no longer reachable.
+
+When this happens, check that the local app still works, check your network, and
+select Go Public again when you are ready.
+
+With Random mode, starting again usually creates a new public URL. With Custom mode,
+GhostlyShare reconnects the same configured hostname.
+
+## Live Statistics
+
+While a public link is live, the desktop app can show simple statistics for the
+current sharing session:
+
+- Requests.
+- Visitors.
+- Active users.
+
+These numbers are quick user feedback. A single browser visit can create several
+requests, and normal web pages can become inactive after about one minute without
+new public activity. See [Traffic Statistics](Traffic-Statistics) for details.
 
 ## Random URLs
 
