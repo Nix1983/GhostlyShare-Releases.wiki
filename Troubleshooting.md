@@ -161,7 +161,7 @@ session may not be available.
 Linux tray behavior depends on the desktop environment. GNOME, KDE, XFCE, X11, and
 Wayland can all differ.
 
-If the tray window opens in an inconvenient place, open GhostlyShare Settings and use
+If the tray window opens in an inconvenient place, open GhostlyShare App Settings and use
 `Window position` to choose the corner manually. You can choose top left, top right,
 bottom left, or bottom right, and adjust the distance from the screen edge.
 
