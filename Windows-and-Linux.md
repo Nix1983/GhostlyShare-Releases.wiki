@@ -69,8 +69,8 @@ startup behavior can vary between:
 - Cinnamon.
 - Other desktop environments.
 
-If the tray window opens in an inconvenient place, open GhostlyShare App Settings and use
-`Window position` to choose the corner manually. You can choose top left, top right,
+If the tray window opens in an inconvenient place, open GhostlyShare App Settings,
+choose `Window position`, and select `Change`. You can choose top left, top right,
 bottom left, or bottom right, and adjust the distance from the screen edge.
 
 GhostlyShare can prevent a second instance from running, but bringing the existing

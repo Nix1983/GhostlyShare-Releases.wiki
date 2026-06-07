@@ -69,14 +69,16 @@ Choose this package if you want the graphical GhostlyShare desktop app on Arch L
 It includes the app window, tray workflow, local app detection, QR code view, password
 settings, link lifetime settings, and custom-domain setup screens.
 
-Download `ghostlyshare-VERSION-1-x86_64.pkg.tar.zst` from the
-[latest GitHub release](https://github.com/Nix1983/GhostlyShare-Releases/releases/latest)
-and replace `VERSION` with the version in the downloaded filename.
+Download the latest Arch Linux desktop package:
+
+```bash
+wget -O /tmp/ghostlyshare-x86_64.pkg.tar.zst https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/ghostlyshare-x86_64.pkg.tar.zst
+```
 
 Install it with `pacman`:
 
 ```bash
-sudo pacman -U ./ghostlyshare-VERSION-1-x86_64.pkg.tar.zst
+sudo pacman -U /tmp/ghostlyshare-x86_64.pkg.tar.zst
 ```
 
 Start it from the application launcher, or run:
@@ -94,14 +96,16 @@ Choose this package if you want the terminal command for scripts, servers, CI
 helpers, or SSH sessions on Arch Linux. It does not install the graphical desktop
 app.
 
-Download `ghostlyshare-cli-VERSION-1-x86_64.pkg.tar.zst` from the
-[latest GitHub release](https://github.com/Nix1983/GhostlyShare-Releases/releases/latest)
-and replace `VERSION` with the version in the downloaded filename.
+Download the latest Arch Linux CLI package:
+
+```bash
+wget -O /tmp/ghostlyshare-cli-x86_64.pkg.tar.zst https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/ghostlyshare-cli-x86_64.pkg.tar.zst
+```
 
 Install it with `pacman`:
 
 ```bash
-sudo pacman -U ./ghostlyshare-cli-VERSION-1-x86_64.pkg.tar.zst
+sudo pacman -U /tmp/ghostlyshare-cli-x86_64.pkg.tar.zst
 ```
 
 Run:
@@ -152,13 +156,15 @@ sudo apt install /tmp/GhostlyShareCLI-linux-x64.deb
 Update the Arch Linux desktop app:
 
 ```bash
-sudo pacman -U ./ghostlyshare-VERSION-1-x86_64.pkg.tar.zst
+wget -O /tmp/ghostlyshare-x86_64.pkg.tar.zst https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/ghostlyshare-x86_64.pkg.tar.zst
+sudo pacman -U /tmp/ghostlyshare-x86_64.pkg.tar.zst
 ```
 
 Update the Arch Linux CLI:
 
 ```bash
-sudo pacman -U ./ghostlyshare-cli-VERSION-1-x86_64.pkg.tar.zst
+wget -O /tmp/ghostlyshare-cli-x86_64.pkg.tar.zst https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/ghostlyshare-cli-x86_64.pkg.tar.zst
+sudo pacman -U /tmp/ghostlyshare-cli-x86_64.pkg.tar.zst
 ```
 
 ## Uninstalling on Ubuntu, Debian, or Arch Linux
