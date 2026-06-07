@@ -55,4 +55,7 @@ accidental exposure.
 Linux app detection can differ from Windows because process metadata, desktop
 integration, permissions, and service detection work differently.
 
-Linux tray, focus, keyring, and startup behavior can also vary by desktop environment.
+Linux tray, focus, keyring, startup behavior, and tray window positioning can also
+vary by desktop environment. Tray window behavior has been tested with Arch Linux KDE
+Plasma on Wayland, Kali Linux XFCE on X11, and Ubuntu GNOME on Wayland. Other Linux
+desktops and sessions may work too, but they are not explicitly tested.

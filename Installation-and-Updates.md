@@ -63,6 +63,56 @@ ghs --help
 The CLI package installs `/usr/bin/ghs`. It does not install the desktop app.
 If you also want the desktop app, install `GhostlyShare-linux-x64.deb` separately.
 
+## Linux Desktop App on Arch Linux
+
+Choose this package if you want the graphical GhostlyShare desktop app on Arch Linux.
+It includes the app window, tray workflow, local app detection, QR code view, password
+settings, link lifetime settings, and custom-domain setup screens.
+
+Download `ghostlyshare-VERSION-1-x86_64.pkg.tar.zst` from the
+[latest GitHub release](https://github.com/Nix1983/GhostlyShare-Releases/releases/latest)
+and replace `VERSION` with the version in the downloaded filename.
+
+Install it with `pacman`:
+
+```bash
+sudo pacman -U ./ghostlyshare-VERSION-1-x86_64.pkg.tar.zst
+```
+
+Start it from the application launcher, or run:
+
+```bash
+ghostlyshare
+```
+
+The desktop package installs `/usr/bin/ghostlyshare`. It does not install the
+`ghs` command-line tool.
+
+## Linux CLI on Arch Linux
+
+Choose this package if you want the terminal command for scripts, servers, CI
+helpers, or SSH sessions on Arch Linux. It does not install the graphical desktop
+app.
+
+Download `ghostlyshare-cli-VERSION-1-x86_64.pkg.tar.zst` from the
+[latest GitHub release](https://github.com/Nix1983/GhostlyShare-Releases/releases/latest)
+and replace `VERSION` with the version in the downloaded filename.
+
+Install it with `pacman`:
+
+```bash
+sudo pacman -U ./ghostlyshare-cli-VERSION-1-x86_64.pkg.tar.zst
+```
+
+Run:
+
+```bash
+ghs --help
+```
+
+The CLI package installs `/usr/bin/ghs`. It does not install the desktop app.
+If you also want the desktop app, install the desktop package separately.
+
 ## Why `apt install ./package.deb` Is Preferred
 
 Use `apt install` instead of plain `dpkg -i` whenever possible.
@@ -80,9 +130,9 @@ GhostlyShare's desktop package depends on desktop and system tools such as:
 The CLI package is lighter than the desktop package and does not require the desktop
 UI libraries.
 
-## Updating on Ubuntu or Debian
+## Updating on Ubuntu, Debian, or Arch Linux
 
-Download the newest `.deb` from the latest release and install it again. Desktop and
+Download the newest package from the latest release and install it again. Desktop and
 CLI packages are separate, so update the package you use.
 
 Update the desktop app:
@@ -99,18 +149,42 @@ wget -O /tmp/GhostlyShareCLI-linux-x64.deb https://github.com/Nix1983/GhostlySha
 sudo apt install /tmp/GhostlyShareCLI-linux-x64.deb
 ```
 
-## Uninstalling on Ubuntu or Debian
+Update the Arch Linux desktop app:
 
-Remove the desktop app:
+```bash
+sudo pacman -U ./ghostlyshare-VERSION-1-x86_64.pkg.tar.zst
+```
+
+Update the Arch Linux CLI:
+
+```bash
+sudo pacman -U ./ghostlyshare-cli-VERSION-1-x86_64.pkg.tar.zst
+```
+
+## Uninstalling on Ubuntu, Debian, or Arch Linux
+
+Remove the Ubuntu/Debian desktop app:
 
 ```bash
 sudo apt remove ghostlyshare
 ```
 
-Remove the CLI:
+Remove the Ubuntu/Debian CLI:
 
 ```bash
 sudo apt remove ghostlyshare-cli
+```
+
+Remove the Arch Linux desktop app:
+
+```bash
+sudo pacman -R ghostlyshare
+```
+
+Remove the Arch Linux CLI:
+
+```bash
+sudo pacman -R ghostlyshare-cli
 ```
 
 This removes the installed package. User settings, logs, cached Cloudflare binaries,

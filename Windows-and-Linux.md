@@ -32,11 +32,12 @@ Windows is usually strongest for:
 
 ## Linux
 
-The public Linux package targets Ubuntu and Debian `.deb` systems.
+Public Linux packages are available for Ubuntu/Debian `.deb` systems and Arch Linux
+`.pkg.tar.zst` systems.
 
 Linux uses:
 
-- Separate desktop and CLI `.deb` packages.
+- Separate desktop and CLI packages.
 - `/proc` to discover listening ports and owning processes.
 - Linux user IDs and cgroups to distinguish user processes from services.
 - XDG directories for user state.
@@ -44,8 +45,17 @@ Linux uses:
 - Unix domain sockets and file locks for single-instance activation.
 - Desktop launcher integration through a `.desktop` file.
 
-Linux has been tested with Ubuntu GNOME on both X11 and Wayland. Other desktops can
-behave differently.
+Linux desktop behavior has been tested with:
+
+| System | Desktop | Session |
+|:--|:--|:--|
+| Arch Linux | KDE Plasma | Wayland |
+| Kali Linux | XFCE | X11 |
+| Ubuntu | GNOME | Wayland |
+
+Other Linux desktops and sessions may work too, but they are not explicitly tested.
+If tray behavior, focus, or window position does not work correctly on your desktop,
+please open a bug report.
 
 ## Linux Desktop Differences
 
@@ -58,6 +68,10 @@ startup behavior can vary between:
 - XFCE.
 - Cinnamon.
 - Other desktop environments.
+
+If the tray window opens in an inconvenient place, open GhostlyShare Settings and use
+`Window position` to choose the corner manually. You can choose top left, top right,
+bottom left, or bottom right, and adjust the distance from the screen edge.
 
 GhostlyShare can prevent a second instance from running, but bringing the existing
 window to the front can still be limited by the desktop environment, especially on
@@ -76,17 +90,25 @@ echo $DESKTOP_SESSION
 Example:
 
 ```text
-ubuntu:GNOME
+KDE
 wayland
-ubuntu
+/usr/share/wayland-sessions/plasma.desktop
+```
+
+or:
+
+```text
+XFCE
+x11
+lightdm-xsession
 ```
 
 or:
 
 ```text
 ubuntu:GNOME
-x11
-ubuntu-xorg
+wayland
+ubuntu
 ```
 
 The `XDG_SESSION_TYPE` value is especially useful when reporting tray or focus
@@ -94,27 +116,27 @@ issues.
 
 ## Feature Comparison
 
-| Feature | Windows | Ubuntu / Debian Linux |
+| Feature | Windows | Linux |
 |:--|:--|:--|
 | Random public URLs | Yes | Yes |
 | Custom domains | Yes | Yes, requires Secret Service / `secret-tool` |
 | App detection | Yes | Yes |
-| CLI package | Windows ZIP with `ghs.exe` | Separate `.deb` with `/usr/bin/ghs` |
+| CLI package | Windows ZIP with `ghs.exe` | Separate package with `/usr/bin/ghs` |
 | Single instance | Yes | Yes |
 | Normal close stops tunnels | Yes | Yes |
-| Store update flow | Microsoft Store | Manual `.deb` update |
+| Store update flow | Microsoft Store | Manual package update |
 | Startup integration | Packaged startup task | Not automatic by default |
 | Tray behavior | Windows shell | Depends on desktop environment |
 | Secure token storage | DPAPI | libsecret / Secret Service |
 
 ## Current Practical Difference
 
-For normal sharing, Windows and Ubuntu/Debian Linux are very close.
+For normal sharing, Windows and Linux are very close.
 
 The main remaining user-visible differences are:
 
 - Linux desktop tray and focus behavior can vary by desktop.
 - Linux custom-domain storage depends on a working Secret Service keyring.
 - Linux updates are currently installed by downloading and installing the newest
-  desktop or CLI `.deb`.
+  desktop or CLI package.
 - Automatic startup is not the same as the Windows packaged startup task.

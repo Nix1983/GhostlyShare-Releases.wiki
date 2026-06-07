@@ -1,11 +1,29 @@
 # Cleanup and Uninstall
 
-## Ubuntu and Debian Uninstall
+## Ubuntu, Debian, and Arch Linux Uninstall
 
-Remove the installed Linux package with:
+Remove the installed Ubuntu/Debian desktop package with:
 
 ```bash
 sudo apt remove ghostlyshare
+```
+
+Remove the installed Ubuntu/Debian CLI package with:
+
+```bash
+sudo apt remove ghostlyshare-cli
+```
+
+Remove the installed Arch Linux desktop package with:
+
+```bash
+sudo pacman -R ghostlyshare
+```
+
+Remove the installed Arch Linux CLI package with:
+
+```bash
+sudo pacman -R ghostlyshare-cli
 ```
 
 This removes the installed app package. It does not guarantee that all local user
@@ -15,9 +33,9 @@ data is removed automatically.
 
 Uninstalling the package is different from removing local app data.
 
-Package files are installed system-wide by the `.deb` package. Local app data is
-stored in your user profile and can include settings, logs, cached files, stored
-custom-domain token entries, and GhostlyShare-managed `cloudflared` data.
+Package files are installed system-wide by the Linux package. Local app data is stored
+in your user profile and can include settings, logs, cached files, stored custom-domain
+token entries, and GhostlyShare-managed `cloudflared` data.
 
 On Linux, user state is usually stored under:
 

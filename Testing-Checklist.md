@@ -91,10 +91,10 @@ echo $DESKTOP_SESSION
 
 Useful combinations to test:
 
+- Arch Linux KDE Plasma Wayland.
+- Kali Linux XFCE X11.
 - Ubuntu GNOME Wayland.
-- Ubuntu GNOME X11.
-- KDE Plasma.
-- XFCE.
+- Other Linux desktops and sessions that users report.
 
 ## Custom Domain Storage
 
@@ -106,7 +106,8 @@ command -v secret-tool
 
 Expected:
 
-- The command exists on Ubuntu/Debian installations from the `.deb`.
+- The command exists on Ubuntu/Debian installations from the `.deb` and Arch Linux
+  installations from the `.pkg.tar.zst`.
 - Custom-domain token saving works in a normal logged-in desktop session.
 
 ## DNS and Link Readiness

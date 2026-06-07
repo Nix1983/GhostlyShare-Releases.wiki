@@ -161,6 +161,16 @@ session may not be available.
 Linux tray behavior depends on the desktop environment. GNOME, KDE, XFCE, X11, and
 Wayland can all differ.
 
+If the tray window opens in an inconvenient place, open GhostlyShare Settings and use
+`Window position` to choose the corner manually. You can choose top left, top right,
+bottom left, or bottom right, and adjust the distance from the screen edge.
+
+GhostlyShare tray window behavior has been tested with Arch Linux KDE Plasma on
+Wayland, Kali Linux XFCE on X11, and Ubuntu GNOME on Wayland. Other Linux desktops
+and sessions may work too, but they are not explicitly tested. If tray behavior,
+focus, or window position does not work correctly on your desktop, please open a bug
+report.
+
 Collect this information when reporting an issue:
 
 ```bash
