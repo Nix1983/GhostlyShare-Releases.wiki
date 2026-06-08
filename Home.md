@@ -10,8 +10,8 @@ different between Windows and Linux.
 
 ## Quick Links
 
+- [Installation](Installation)
 - [Getting Started](Getting-Started)
-- [Installation and Updates](Installation-and-Updates)
 - [Command Line Interface](Command-Line-Interface)
 - [Security and Privacy](Security-and-Privacy)
 - [App Detection](App-Detection)

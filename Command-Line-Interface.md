@@ -22,12 +22,13 @@ from the official GhostlyShare release page.
 Ubuntu and Debian:
 
 ```bash
-wget -O /tmp/GhostlyShareCLI-linux-x64.deb https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/GhostlyShareCLI-linux-x64.deb
-sudo apt install /tmp/GhostlyShareCLI-linux-x64.deb
+wget -O /tmp/ghostlyshare-cli-x86_64.deb https://github.com/Nix1983/GhostlyShare-Releases/releases/latest/download/ghostlyshare-cli-x86_64.deb
+sudo apt install /tmp/ghostlyshare-cli-x86_64.deb
 ```
 
 The Linux CLI package installs `/usr/bin/ghs`. It does not install the desktop app.
-If you want the desktop app, install `GhostlyShare-linux-x64.deb` separately.
+If you want the desktop app, install `ghostlyshare-x86_64.deb` separately.
+See [Installation](Installation) for all Windows, DEB, Arch, and RPM packages.
 
 ## Basic Commands
 
