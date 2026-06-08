@@ -6,6 +6,15 @@ Only expose apps you own, trust, and are allowed to share. Public links are usef
 for demos, temporary reviews, webhook testing, and quick device testing, but they
 should still be treated carefully.
 
+GhostlyShare is intended for lawful development, testing, demos, and quick sharing
+of local apps from your own device.
+
+Do not use GhostlyShare for illegal content, malware, phishing, spam, copyright
+infringement, privacy violations, unauthorized access, or any other harmful or
+abusive activity. See the repository
+[Responsible Use](https://github.com/Nix1983/GhostlyShare-Releases/blob/main/RESPONSIBLE_USE.md)
+policy for the full policy text.
+
 ## Do Not Expose Sensitive Services
 
 Do not expose:
@@ -19,6 +28,9 @@ Do not expose:
 
 GhostlyShare intentionally hides some system and infrastructure ports to reduce the
 chance of accidental exposure.
+
+Anyone who has a public link can try to open it. Treat every public URL as internet
+reachable, even when you plan to share it with only a small group.
 
 ## Password Protection
 

@@ -11,6 +11,10 @@ a real user-facing app, it may hide it.
 GhostlyShare scans local listening ports and probes them over HTTP and HTTPS. A port
 is a good candidate when it has enough evidence that it is a local development app.
 
+GhostlyShare is designed for local web servers, APIs, dashboards, frontend dev
+servers, local documentation sites, and similar tools that listen on localhost or
+all local interfaces.
+
 Strong signals include:
 
 - A successful HTTP or HTTPS response.
@@ -25,14 +29,17 @@ Strong signals include:
 
 These are usually reliable:
 
+- HTTP or HTTPS apps on ports above `1024`.
 - Vite, React, Vue, Angular, Next.js, and similar frontend dev servers.
 - ASP.NET Core and Blazor development apps.
 - IIS Express development apps on Windows.
 - Python HTTP servers, including `python3`, `python3.10`, `python3.11`,
   `python3.12`, and similar versioned Python commands on Linux.
 - FastAPI, Uvicorn, Flask, Streamlit, and local API servers.
-- Node, npm, npx, pnpm, yarn, Bun, Deno, PHP, Ruby, Rails, Java, Maven, Gradle,
-  Go, Cargo, and similar development runtimes.
+- Development runtimes and tools such as `dotnet`, `node`, `python`, `python3`,
+  `python3.12`, `vite`, `npm`, `php`, `ruby`, `rails`, `java`, `uvicorn`,
+  `streamlit`, `npx`, `pnpm`, `yarn`, Bun, Deno, Maven, Gradle, Go, Cargo, and
+  similar tools.
 - APIs with OpenAPI or Swagger documentation.
 - Simple HTML pages when they are served by a known development process.
 
@@ -79,7 +86,7 @@ GhostlyShare may hide or ignore:
 - Empty HTML pages with no title, no framework signal, and no useful body.
 - System services and infrastructure services.
 - Printer, VPN, network, service discovery, and operating system helper ports.
-- Docker proxy or systemd owned ports without a strong app signal.
+- Docker proxy helpers or systemd-owned ports without a strong app signal.
 - Services owned by another user, a system account, or a non-interactive session.
 - Apps that respond too slowly during the scan window.
 

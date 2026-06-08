@@ -32,8 +32,9 @@ Windows is usually strongest for:
 
 ## Linux
 
-Public Linux packages are available for Ubuntu/Debian `.deb` systems and Arch Linux
-`.pkg.tar.zst` systems.
+Public Linux packages are available for Debian-based `.deb` systems, Arch Linux
+`.pkg.tar.zst` systems, and RPM-based systems such as Fedora, openSUSE, RHEL,
+Rocky Linux, and AlmaLinux.
 
 Linux uses:
 
@@ -56,6 +57,11 @@ Linux desktop behavior has been tested with:
 Other Linux desktops and sessions may work too, but they are not explicitly tested.
 If tray behavior, focus, or window position does not work correctly on your desktop,
 please open a bug report.
+
+On Fedora GNOME and other GNOME-based desktops, tray/AppIndicator behavior can
+depend on the desktop version and installed shell extensions. If the tray icon,
+focus behavior, or window placement behaves differently from another Linux desktop,
+include your GNOME and session details in the bug report.
 
 ## Linux Desktop Differences
 
@@ -82,9 +88,13 @@ Wayland.
 Run:
 
 ```bash
+cat /etc/os-release
+uname -a
 echo $XDG_CURRENT_DESKTOP
-echo $XDG_SESSION_TYPE
 echo $DESKTOP_SESSION
+echo $XDG_SESSION_TYPE
+loginctl show-session "$XDG_SESSION_ID" -p Type -p Desktop -p Name
+ghostlyshare
 ```
 
 Example:

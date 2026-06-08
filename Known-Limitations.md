@@ -28,6 +28,10 @@ existing public link. If that happens, check the local app and start sharing aga
 Cloudflare Quick Tunnel readiness can take a moment. Custom domains can take longer
 because DNS and Cloudflare routing need time to settle.
 
+Random links usually create a new public URL each time sharing starts. Custom mode
+reuses the configured hostname, but DNS and Cloudflare readiness can still take a
+moment after a new start.
+
 ## Rate Limits and Active Tunnels
 
 GhostlyShare allows up to 3 public apps at the same time. If 3 apps are already
@@ -49,6 +53,10 @@ services.
 
 Some system and infrastructure ports are intentionally hidden to reduce the risk of
 accidental exposure.
+
+Low-confidence ports and generic HTTP endpoints can also be hidden when
+GhostlyShare does not have enough evidence that they are user-facing development
+apps.
 
 ## Platform Differences
 

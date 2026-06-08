@@ -39,7 +39,12 @@ ghs scan
 ghs scan --json
 ghs share 5173
 ghs share http://localhost:3000
+ghs share 5173 --json
+ghs share 5173 --url-only
 ghs share 5173 --expires-after 15m
+ghs share 5173 --password --password-attempts 5 --password-session-minutes 60
+ghs cloudflare login
+ghs cloudflare status
 ghs doctor
 ghs doctor --json
 ```
@@ -85,6 +90,9 @@ ghs share http://localhost:3000
 The command stays open while sharing is active. Press `Ctrl+C` to stop sharing.
 GhostlyShare then stops the tunnel and cleans up the public link.
 
+The CLI has no background daemon. It does not keep sharing after the `ghs share`
+process exits.
+
 If the public link becomes unreachable while `ghs share` is running, GhostlyShare
 stops the sharing session cleanly and prints a short message before cleanup
 finishes.
@@ -110,9 +118,9 @@ For custom domains, GhostlyShare:
 
 - Reads your saved Cloudflare token.
 - Finds the matching Cloudflare zone.
-- Creates or updates the DNS record for the hostname.
+- Creates the temporary Cloudflare DNS record for the hostname when sharing starts.
 - Starts the public tunnel.
-- Deletes the DNS record again when sharing stops.
+- Deletes the DNS record again when sharing stops normally.
 
 Custom domains are temporary by design. Keep `ghs share` running while you want the
 hostname to work.
