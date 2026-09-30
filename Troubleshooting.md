@@ -31,8 +31,8 @@ Older versions may miss a running website when its root URL redirects to a page
 with substantial inline CSS before the HTML `<title>`. The page can work normally
 in your browser while remaining absent from the desktop app list or `ghs scan`.
 
-A fix is planned for version 1.2.9.3 and applies to both the desktop app and CLI on
-Windows and Linux. Once a release containing the fix is available, update the
+This is fixed in version 1.2.9.3 and applies to both the desktop app and CLI on
+Windows and Linux. Update to version 1.2.9.3 or later for the
 package or packages you use and scan again. Microsoft Store availability may follow
 later because Store submission and certification are separate from GitHub releases.
 
