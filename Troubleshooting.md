@@ -25,6 +25,21 @@ Things that help GhostlyShare detect your app:
 - Wait a few seconds after starting the app.
 - Try opening the local URL in your browser first.
 
+### Pages With Large Inline Stylesheets
+
+Older versions may miss a running website when its root URL redirects to a page
+with substantial inline CSS before the HTML `<title>`. The page can work normally
+in your browser while remaining absent from the desktop app list or `ghs scan`.
+
+A fix is planned for version 1.2.9.3 and applies to both the desktop app and CLI on
+Windows and Linux. Once a release containing the fix is available, update the
+package or packages you use and scan again. Microsoft Store availability may follow
+later because Store submission and certification are separate from GitHub releases.
+
+Check the [release notes](https://github.com/Nix1983/GhostlyShare-Releases/blob/main/RELEASE-NOTES.md)
+and [available downloads](https://github.com/Nix1983/GhostlyShare-Releases/releases).
+No special port, process-name exception, or configuration change is needed for this fix.
+
 ## My Simple HTML Page Is Hidden
 
 Add a real HTML title:
